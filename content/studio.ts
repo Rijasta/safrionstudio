@@ -13,19 +13,15 @@ export const studio: StudioInfo = {
   statement: "Ideas into Identity. Identity into Impact.",
   supporting:
     "We build brands, craft digital experiences and create content that moves businesses forward.",
-  location: "Kerala, India", // CONFIRM
-  email: "hello@safrion.studio", // CONFIRM
+  location: "Kerala, India",
+  email: "hello@safrionstudio.com",
   whatsapp: {
-    display: "+91 XXXXX XXXXX", // PLACEHOLDER — add the real WhatsApp number
-    number: "910000000000",
-    isPlaceholder: true,
+    display: "+91 98953 68586",
+    number: "919895368586",
   },
   socials: [
-    // PLACEHOLDER URLs — replace with Safrion's real profiles
-    { label: "Instagram", href: "#" },
-    { label: "Behance", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "YouTube", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/safrion.studio/" },
+    { label: "Facebook", href: "https://www.facebook.com/safrion.studio/" },
   ],
   showreel: {
     // Placeholder reel generated for layout testing. Replace with the real showreel.

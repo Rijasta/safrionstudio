@@ -24,10 +24,6 @@ Everything below is deliberately marked on the page as a placeholder so nothing 
 | Testimonials | `content/journal.ts` → `testimonials` / Sanity | Placeholder text only. **No quotes are attributed to real clients.** Sanity only publishes testimonials marked "Client approved" |
 | Showreel | `public/media/showreel-placeholder.mp4` → `content/studio.ts` → `showreel` | Generated placeholder clip |
 | Hero video (optional) | `studio.heroVideo` | Not set: the hero uses a generated backdrop that draws the SR monogram |
-| WhatsApp number | `content/studio.ts` → `whatsapp` | `+91 XXXXX XXXXX` |
-| Email | `content/studio.ts` → `email` | `hello@safrion.studio`: confirm |
-| Location | `content/studio.ts` → `location` | "Kerala, India": confirm |
-| Social links | `content/studio.ts` → `socials` | `#` |
 | Team | `content/studio.ts` → `team` | Placeholder profiles |
 | Journal | `content/journal.ts` | Three sample articles written for launch, marked "Sample". Set real dates or replace |
 | Budget bands in the form | `components/sections/ContactForm.tsx` → `BUDGETS` | INR bands: confirm |
