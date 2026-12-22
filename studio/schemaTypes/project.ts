@@ -1,0 +1,61 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+export const project = defineType({
+  name: "project",
+  title: "Project",
+  type: "document",
+  groups: [
+    { name: "card", title: "Card", default: true },
+    { name: "story", title: "Case study" },
+    { name: "media", title: "Media" },
+  ],
+  fields: [
+    defineField({ name: "title", type: "string", group: "card", validation: (r) => r.required() }),
+    defineField({ name: "slug", type: "slug", group: "card", options: { source: "title" }, validation: (r) => r.required() }),
+    defineField({ name: "client", type: "string", group: "card", validation: (r) => r.required() }),
+    defineField({ name: "industry", type: "string", group: "card" }),
+    defineField({ name: "location", type: "string", group: "card" }),
+    defineField({ name: "website", type: "url", group: "card" }),
+    defineField({ name: "services", title: "Services delivered", type: "array", of: [{ type: "string" }], group: "card", options: { layout: "tags" } }),
+    defineField({ name: "year", type: "string", group: "card" }),
+    defineField({ name: "summary", type: "text", rows: 2, group: "card", validation: (r) => r.max(160) }),
+    defineField({ name: "feature", title: "Card size on homepage", type: "string", group: "card", options: { list: ["wide", "tall", "square"] }, initialValue: "square" }),
+    defineField({ name: "cover", type: "cover", group: "media" }),
+    defineField({ name: "overview", type: "text", rows: 4, group: "story" }),
+    defineField({ name: "clientInfo", title: "Client information", type: "text", rows: 3, group: "story" }),
+    defineField({ name: "challenge", type: "text", rows: 4, group: "story" }),
+    defineField({ name: "strategy", title: "Creative strategy", type: "text", rows: 4, group: "story" }),
+    defineField({
+      name: "process",
+      title: "Design process",
+      type: "array",
+      group: "story",
+      of: [defineArrayMember({ type: "object", fields: [{ name: "title", type: "string" }, { name: "text", type: "text", rows: 2 }] })],
+    }),
+    defineField({ name: "deliverables", title: "Final deliverables", type: "array", of: [{ type: "string" }], group: "story" }),
+    defineField({
+      name: "gallery",
+      type: "array",
+      group: "media",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "galleryItem",
+          fields: [
+            { name: "kind", type: "string", options: { list: ["image", "video"] }, initialValue: "image" },
+            { name: "image", type: "image", options: { hotspot: true }, hidden: ({ parent }) => parent?.kind === "video" },
+            { name: "video", type: "file", options: { accept: "video/*" }, hidden: ({ parent }) => parent?.kind !== "video" },
+            { name: "poster", type: "image", hidden: ({ parent }) => parent?.kind !== "video" },
+            { name: "alt", title: "Alt text", type: "string", validation: (r) => r.required() },
+            { name: "span", type: "string", options: { list: ["full", "half", "third"] }, initialValue: "half" },
+          ],
+          preview: { select: { title: "alt", media: "image" } },
+        }),
+      ],
+    }),
+    defineField({ name: "isPlaceholder", title: "Draft / placeholder content", type: "boolean", initialValue: false, group: "card" }),
+    defineField({ name: "orderRank", title: "Order", type: "number", group: "card" }),
+  ],
+  orderings: [{ title: "Order", name: "order", by: [{ field: "orderRank", direction: "asc" }] }],
+  preview: { select: { title: "title", subtitle: "industry", media: "cover.image" } },
+});
